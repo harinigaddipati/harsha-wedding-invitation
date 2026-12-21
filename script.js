@@ -67,6 +67,16 @@ const openInvitation =
 
 const intro =
   document.getElementById("intro");
+//newly added starts here ========================================================
+// Keep the invitation button inactive until its reveal finishes
+if (landingPage) {
+  landingPage.classList.add("landing-reveal-running");
+
+  setTimeout(function () {
+    landingPage.classList.remove("landing-reveal-running");
+  }, 5500);
+}
+//newelly added ends here ============================================
 const floatingConfetti =
   document.getElementById("floatingConfetti");
 
@@ -209,7 +219,11 @@ if (openInvitation) {
   openInvitation.addEventListener(
     "click",
     async function () {
-
+//newely added code starts here ==========================
+            if (landingPage && landingPage.classList.contains("landing-reveal-running")) {
+        return;
+      }
+//newely added code ends here =================================================
 
       // -----------------------------------------------------
       // 1. START MUSIC FROM THE USER'S BUTTON CLICK
