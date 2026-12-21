@@ -2475,3 +2475,97 @@ body.landing-open{
   }
 
 }
+
+
+
+/* =====================================================
+   LANDING PAGE — SEQUENTIAL REVEAL
+   Keeps all existing sizes and formatting unchanged
+   ===================================================== */
+
+/* Background appears first */
+.landing-page .landing-background {
+  animation: landingBackgroundReveal 900ms ease-out both;
+}
+
+@keyframes landingBackgroundReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Shared reveal animation */
+@keyframes weddingElementReveal {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* 1. Ganesha */
+.landing-page .ganesha-image {
+  animation: weddingElementReveal 750ms ease-out 950ms both;
+}
+
+/* 2. Telugu blessing */
+.landing-page .tiny-telugu {
+  animation: weddingElementReveal 700ms ease-out 1650ms both;
+}
+
+/* 3. First Telugu title */
+.landing-page .title-small {
+  animation: weddingElementReveal 750ms ease-out 2250ms both;
+}
+
+/* 4. Second Telugu title */
+.landing-page .title-large {
+  animation: weddingElementReveal 750ms ease-out 2800ms both;
+}
+
+/* Decorative divider */
+.landing-page .gold-divider {
+  animation: weddingElementReveal 700ms ease-out 3350ms both;
+}
+
+/* 5. Sita–Rama */
+.landing-page .sita-frame {
+  animation: weddingElementReveal 900ms ease-out 3800ms both;
+}
+
+/* Soft shadow to ground the artwork */
+.landing-page .sita-frame img {
+  filter: drop-shadow(0 7px 9px rgba(75, 48, 28, 0.20));
+}
+
+/* 6. Open Invitation button */
+.landing-page .open-button {
+  animation: weddingElementReveal 800ms ease-out 4650ms both;
+}
+
+/* Prevent clicking before the reveal finishes */
+.landing-page.landing-reveal-running .open-button {
+  pointer-events: none;
+}
+
+/* Respect reduced-motion accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+  .landing-page .landing-background,
+  .landing-page .ganesha-image,
+  .landing-page .tiny-telugu,
+  .landing-page .title-small,
+  .landing-page .title-large,
+  .landing-page .gold-divider,
+  .landing-page .sita-frame,
+  .landing-page .open-button {
+    animation: none;
+    opacity: 1;
+    filter: none;
+  }
+}
