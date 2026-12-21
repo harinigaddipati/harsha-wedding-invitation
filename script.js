@@ -311,20 +311,130 @@ if (openInvitation) {
 
 }
 
-// =========================================================
-// IMPORTANT
-// =========================================================
-//
-// There is intentionally NO:
-//
-// - Kolam video
-// - music fade
-// - music pause
-// - touchend music listener
-// - document-wide click music listener
-// - pointerup music listener
-//
-// Music starts once from OPEN INVITATION and keeps playing
-// continuously while the invitation is being scrolled.
-//
-// =========================================================
+
+/* =====================================================
+   CELEBRATION CAROUSEL — INFINITE LOOP
+   ===================================================== */
+
+(function () {
+
+  const carousel = document.getElementById("eventCarousel");
+
+  if (!carousel) return;
+
+  const originalSlides = Array.from(
+    carousel.querySelectorAll(".event-slide")
+  );
+
+  if (originalSlides.length !== 5) return;
+
+  // Create copies before and after the original cards
+  const beforeClones = originalSlides.map(slide => {
+    const clone = slide.cloneNode(true);
+    clone.classList.add("carousel-clone");
+    return clone;
+  });
+
+  const afterClones = originalSlides.map(slide => {
+    const clone = slide.cloneNode(true);
+    clone.classList.add("carousel-clone");
+    return clone;
+  });
+
+  beforeClones.reverse().forEach(clone => {
+    carousel.prepend(clone);
+  });
+
+  afterClones.forEach(clone => {
+    carousel.append(clone);
+  });
+
+  let middleStart = 0;
+  let groupWidth = 0;
+  let scrollTimer;
+  let isAdjusting = false;
+
+  function getCenteredPosition(slide) {
+    const carouselRect = carousel.getBoundingClientRect();
+    const slideRect = slide.getBoundingClientRect();
+
+    return carousel.scrollLeft +
+      slideRect.left -
+      carouselRect.left -
+      (carousel.clientWidth - slideRect.width) / 2;
+  }
+
+  function setupCarousel() {
+
+    const allSlides = Array.from(
+      carousel.querySelectorAll(".event-slide")
+    );
+
+    const middleFirst = allSlides[5];
+    const beforeFirst = allSlides[0];
+
+    middleStart = getCenteredPosition(middleFirst);
+
+    groupWidth =
+      middleStart - getCenteredPosition(beforeFirst);
+
+    // Start with Haldi
+    carousel.scrollLeft = middleStart;
+  }
+
+  function handleInfiniteScroll() {
+
+    if (isAdjusting) return;
+
+    clearTimeout(scrollTimer);
+
+    scrollTimer = setTimeout(function () {
+
+      if (carousel.scrollLeft < middleStart - groupWidth / 2) {
+
+        isAdjusting = true;
+        carousel.scrollLeft += groupWidth;
+
+      } else if (
+        carousel.scrollLeft > middleStart + groupWidth / 2
+      ) {
+
+        isAdjusting = true;
+        carousel.scrollLeft -= groupWidth;
+
+      }
+
+      requestAnimationFrame(function () {
+        isAdjusting = false;
+      });
+
+    }, 100);
+  }
+
+  // Wait until all five images have loaded
+  const images = Array.from(carousel.querySelectorAll("img"));
+
+  Promise.all(
+    images.map(img => {
+      if (img.complete) return Promise.resolve();
+
+      return new Promise(resolve => {
+        img.addEventListener("load", resolve, { once: true });
+        img.addEventListener("error", resolve, { once: true });
+      });
+    })
+  ).then(function () {
+
+    setupCarousel();
+
+    carousel.addEventListener("scroll", handleInfiniteScroll);
+
+  });
+
+  // Recalculate when screen orientation or size changes
+  window.addEventListener("resize", function () {
+    setupCarousel();
+  });
+
+})();
+
