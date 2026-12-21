@@ -2560,15 +2560,19 @@ body.landing-open{
 }
 
 
-/* =====================================================
-   INTRO PAGE — COUPLE NAMES REVEAL
-   ===================================================== */
-
 
 /* =====================================================
    INTRO — INDIVIDUAL COUPLE NAME REVEAL
    ===================================================== */
 
+/* Keep names hidden until the reveal is triggered */
+.intro-section [data-edit="introBrideName"],
+.intro-section [data-edit="introAnd"],
+.intro-section [data-edit="introGroomName"] {
+  opacity: 0;
+}
+
+/* Shared reveal */
 @keyframes coupleNameReveal {
   from {
     opacity: 0;
@@ -2580,29 +2584,30 @@ body.landing-open{
   }
 }
 
-/* Bride name */
+/* 1. Bride */
 .intro-section.intro-names-reveal [data-edit="introBrideName"] {
   animation: coupleNameReveal 1.4s ease-out 2.5s both;
 }
 
-/* Ampersand */
+/* 2. Ampersand */
 .intro-section.intro-names-reveal [data-edit="introAnd"] {
   animation: coupleNameReveal 1.2s ease-out 4.1s both;
 }
 
-/* Groom name */
+/* 3. Groom */
 .intro-section.intro-names-reveal [data-edit="introGroomName"] {
   animation: coupleNameReveal 1.4s ease-out 5.1s both;
 }
 
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .intro-section.intro-names-reveal [data-edit="introBrideName"],
-  .intro-section.intro-names-reveal [data-edit="introAnd"],
-  .intro-section.intro-names-reveal [data-edit="introGroomName"] {
-    animation: none;
+  .intro-section [data-edit="introBrideName"],
+  .intro-section [data-edit="introAnd"],
+  .intro-section [data-edit="introGroomName"] {
     opacity: 1;
+    animation: none;
     filter: none;
   }
 }
+
 
