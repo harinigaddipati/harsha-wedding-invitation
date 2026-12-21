@@ -74,7 +74,7 @@ if (landingPage) {
 
   setTimeout(function () {
     landingPage.classList.remove("landing-reveal-running");
-  }, 5500);
+  }, 13000);
 }
 //newelly added ends here ============================================
 const floatingConfetti =
