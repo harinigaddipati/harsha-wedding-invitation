@@ -282,18 +282,18 @@ if (openInvitation) {
       // 5. MOVE TO INTRO SECTION
       // -----------------------------------------------------
 
-      if (intro) {
-
-        setTimeout(function () {
-
-          intro.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-          });
-
-        }, 350);
-
-      }
+          if (intro) {
+      setTimeout(function () {
+    
+        intro.classList.add("intro-names-reveal");
+    
+        intro.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+    
+      }, 350);
+    }
 
     }
   );
