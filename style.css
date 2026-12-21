@@ -2479,29 +2479,23 @@ body.landing-open{
 
 
 /* =====================================================
-   LANDING PAGE — SEQUENTIAL REVEAL
+   LANDING PAGE — SLOW CINEMATIC REVEAL
    Keeps all existing sizes and formatting unchanged
    ===================================================== */
 
-/* Background appears first */
 .landing-page .landing-background {
-  animation: landingBackgroundReveal 900ms ease-out both;
+  animation: landingBackgroundReveal 2s ease-out both;
 }
 
 @keyframes landingBackgroundReveal {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-/* Shared reveal animation */
 @keyframes weddingElementReveal {
   from {
     opacity: 0;
-    filter: blur(5px);
+    filter: blur(7px);
   }
   to {
     opacity: 1;
@@ -2511,50 +2505,45 @@ body.landing-open{
 
 /* 1. Ganesha */
 .landing-page .ganesha-image {
-  animation: weddingElementReveal 750ms ease-out 950ms both;
+  animation: weddingElementReveal 1.5s ease-out 2s both;
 }
 
 /* 2. Telugu blessing */
 .landing-page .tiny-telugu {
-  animation: weddingElementReveal 700ms ease-out 1650ms both;
+  animation: weddingElementReveal 1.4s ease-out 3.8s both;
 }
 
 /* 3. First Telugu title */
 .landing-page .title-small {
-  animation: weddingElementReveal 750ms ease-out 2250ms both;
+  animation: weddingElementReveal 1.6s ease-out 5.4s both;
 }
 
 /* 4. Second Telugu title */
 .landing-page .title-large {
-  animation: weddingElementReveal 750ms ease-out 2800ms both;
+  animation: weddingElementReveal 1.6s ease-out 6.8s both;
 }
 
 /* Decorative divider */
 .landing-page .gold-divider {
-  animation: weddingElementReveal 700ms ease-out 3350ms both;
+  animation: weddingElementReveal 1.3s ease-out 8.2s both;
 }
 
 /* 5. Sita–Rama */
 .landing-page .sita-frame {
-  animation: weddingElementReveal 900ms ease-out 3800ms both;
+  animation: weddingElementReveal 2s ease-out 9.2s both;
 }
 
-/* Soft shadow to ground the artwork */
+/* Soft grounding shadow */
 .landing-page .sita-frame img {
   filter: drop-shadow(0 7px 9px rgba(75, 48, 28, 0.20));
 }
 
-/* 6. Open Invitation button */
+/* 6. Open Invitation */
 .landing-page .open-button {
-  animation: weddingElementReveal 800ms ease-out 4650ms both;
+  animation: weddingElementReveal 1.6s ease-out 11s both;
 }
 
-/* Prevent clicking before the reveal finishes */
-.landing-page.landing-reveal-running .open-button {
-  pointer-events: none;
-}
-
-/* Respect reduced-motion accessibility settings */
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
   .landing-page .landing-background,
   .landing-page .ganesha-image,
@@ -2569,3 +2558,4 @@ body.landing-open{
     filter: none;
   }
 }
+
