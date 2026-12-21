@@ -2564,7 +2564,12 @@ body.landing-open{
    INTRO PAGE — COUPLE NAMES REVEAL
    ===================================================== */
 
-@keyframes coupleNamesReveal {
+
+/* =====================================================
+   INTRO — INDIVIDUAL COUPLE NAME REVEAL
+   ===================================================== */
+
+@keyframes coupleNameReveal {
   from {
     opacity: 0;
     filter: blur(6px);
@@ -2575,16 +2580,29 @@ body.landing-open{
   }
 }
 
-/* Names appear after visitors read the introduction */
-.intro-section.intro-names-reveal .intro-couple {
-  animation: coupleNamesReveal 1.5s ease-out 2.5s both;
+/* Bride name */
+.intro-section.intro-names-reveal [data-edit="introBrideName"] {
+  animation: coupleNameReveal 1.4s ease-out 2.5s both;
+}
+
+/* Ampersand */
+.intro-section.intro-names-reveal [data-edit="introAnd"] {
+  animation: coupleNameReveal 1.2s ease-out 4.1s both;
+}
+
+/* Groom name */
+.intro-section.intro-names-reveal [data-edit="introGroomName"] {
+  animation: coupleNameReveal 1.4s ease-out 5.1s both;
 }
 
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .intro-section.intro-names-reveal .intro-couple {
+  .intro-section.intro-names-reveal [data-edit="introBrideName"],
+  .intro-section.intro-names-reveal [data-edit="introAnd"],
+  .intro-section.intro-names-reveal [data-edit="introGroomName"] {
     animation: none;
     opacity: 1;
     filter: none;
   }
 }
+
