@@ -2740,4 +2740,68 @@ body.landing-open{
   }
 }
 
+/* =====================================================
+   CELEBRATIONS — FULL IMAGE CONTINUOUS CAROUSEL
+   ===================================================== */
+
+.events-overview {
+  height: auto;
+  min-height: 100svh;
+  overflow: visible;
+  padding-bottom: 35px;
+}
+
+.event-carousel {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 12px 12vw 20px;
+  margin-top: 18px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.event-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.event-slide {
+  flex: 0 0 76vw;
+  max-width: 360px;
+  scroll-snap-align: center;
+}
+
+.event-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.carousel-hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 76%;
+  max-width: 360px;
+  margin: 8px auto 0;
+  color: #a97828;
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+
+@media (min-width: 700px) {
+  .event-slide {
+    flex-basis: 340px;
+  }
+}
+
 
