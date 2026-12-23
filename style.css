@@ -553,7 +553,7 @@ body{
 
   display:block;
 
-  opacity:.35;
+  opacity:.25;
 
   pointer-events:none;
 }
@@ -2324,7 +2324,7 @@ body.landing-open{
   overflow-x: auto;
   overflow-y: hidden;
   padding: 24px 12vw 24px;
-  margin-top: 18px;
+  margin-top: 9px;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
