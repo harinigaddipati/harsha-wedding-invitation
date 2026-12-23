@@ -2311,6 +2311,7 @@ body.landing-open{
 .events-overview {
   height: auto;
   min-height: 100svh;
+  max-height: none;
   overflow: visible;
   padding-bottom: 35px;
 }
@@ -2322,7 +2323,7 @@ body.landing-open{
   gap: 16px;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 12px 12vw 20px;
+  padding: 24px 12vw 24px;
   margin-top: 18px;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
