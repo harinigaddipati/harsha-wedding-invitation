@@ -2368,5 +2368,27 @@ body.landing-open{
     flex-basis: 340px;
   }
 }
+/* =========================================================
+   BRIDE AND GROOM — IMAGE SECTIONS
+   ========================================================= */
 
+.person-image-section {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  display: block;
+  overflow: visible;
+  background: #fff7e2;
+}
+
+.person-image-section img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  object-fit: contain;
+}
 
